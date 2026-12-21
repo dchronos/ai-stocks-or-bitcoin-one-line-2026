@@ -7,10 +7,18 @@ LINE = (
 )
 
 
+def build_entry_text() -> str:
+    return LINE
+
+
+def resolve_output_dir() -> Path:
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+
+
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir = resolve_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    (output_dir / "entry.txt").write_text(build_entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
